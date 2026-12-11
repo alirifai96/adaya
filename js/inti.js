@@ -3,7 +3,7 @@
 (function (W) {
   'use strict';
   var CFG = W.CONFIG || {};
-  W.VERSI_APP = '1.0.0';
+  W.VERSI_APP = '1.1.0';
 
   function debounce(fn, ms) { var t; return function () { var a = arguments, s = this; clearTimeout(t); t = setTimeout(function () { fn.apply(s, a); }, ms); }; }
   function jeda(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
@@ -12,9 +12,9 @@
 
   /* Aksi BACA: boleh diulang otomatis, digabung dalam batch, di-cache */
   var BACA = {};
-  'auth.config auth.boot dash.data setoran.list rab.list rab.detail rab.pdf pencairan.list pencairan.detail subsidi.list penyesuaian.list transaksi.cari laporan.data pengguna.list unit.profil pengaturan.data log.list berkas.ambil notif.kuras migrasi.templat'
+  'auth.config auth.boot dash.data setoran.list rapbs.list rapbs.detail rapbs.pdf pencairan.list pencairan.pilihan pencairan.detail subsidi.list penyesuaian.list transaksi.cari laporan.data pengguna.list unit.profil pengaturan.data log.list berkas.ambil notif.kuras migrasi.templat'
     .split(' ').forEach(function (a) { BACA[a] = 1; });
-  var TIDAK_BATCH = { 'berkas.ambil': 1, 'rab.pdf': 1, 'notif.kuras': 1, 'migrasi.templat': 1 };
+  var TIDAK_BATCH = { 'berkas.ambil': 1, 'rapbs.pdf': 1, 'notif.kuras': 1, 'migrasi.templat': 1 };
 
   function ApiError(code, message, fields) { this.code = code || 'SERVER'; this.message = message || 'Terjadi kesalahan.'; this.fields = fields || null; }
   ApiError.prototype = Object.create(Error.prototype);
@@ -159,7 +159,7 @@
     simpanSesi: debounce(function () { Data.simpanSesiSekarang(); }, 1200),
     simpanSesiSekarang: function () {
       try {
-        var o = {}; Object.keys(Data.c).filter(function (k) { return !Data.c[k].tulis && k.indexOf('berkas.') !== 0 && k.indexOf('rab.pdf') !== 0; })
+        var o = {}; Object.keys(Data.c).filter(function (k) { return !Data.c[k].tulis && k.indexOf('berkas.') !== 0 && k.indexOf('rapbs.pdf') !== 0; })
           .sort(function (a, b) { return Data.c[b].t - Data.c[a].t; }).slice(0, 30).forEach(function (k) { o[k] = Data.c[k]; });
         if (Sesi.uid) sessionStorage.setItem('swr_' + Sesi.uid, JSON.stringify(o));
       } catch (e) { }

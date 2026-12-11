@@ -89,6 +89,7 @@
       var me = Sesi.me, pop = document.createElement('div'); pop.className = 'menu-pop';
       pop.innerHTML = '<div class="info"><b>' + U.esc(me.nama) + '</b><div class="small muted">' + U.esc(me.email) + '</div><div class="xs muted-3" style="margin-top:4px">Waktu server terakhir: ' + (API.lastMs || 0) + ' ms</div></div>' +
         '<button type="button" data-aksi="segarkan">' + U.ikon('refresh', 'sm') + ' Segarkan data</button>' +
+        (PWA.bisaPasang() ? '<button type="button" data-aksi="pasang">' + U.ikon('download', 'sm') + ' Pasang aplikasi di perangkat ini</button>' : '') +
         (me.darurat ? '' : '<button type="button" data-aksi="keluar-semua">' + U.ikon('shield', 'sm') + ' Keluar dari semua perangkat</button>') +
         '<button type="button" data-aksi="keluar">' + U.ikon('logout', 'sm') + ' Keluar</button>';
       $('#btn-profil').appendChild(pop);
@@ -229,6 +230,7 @@
         var b = e.target.closest('[data-aksi]'); if (!b) return;
         var a = b.dataset.aksi;
         if (a === 'keluar') App.keluar();
+        if (a === 'pasang') PWA.pasang();
         if (a === 'segarkan') { Data.hapusSemua(); API.panggil('auth.boot', { _fresh: true }).then(function (bt) { Sesi.terapkanBoot(bt); Shell.pasang(); Router.tampilkan(); U.toast('Data disegarkan dari server.'); }, U.galat); }
         if (a === 'keluar-semua') U.konfirmasi({ judul: 'Keluar dari semua perangkat?', pesan: 'Semua sesi akun Anda di perangkat lain akan diakhiri, termasuk di perangkat ini.', labelOk: 'Ya, keluar semua', bahaya: true }).then(function (ok) {
           if (ok) T('auth.keluarSemua', {}).then(function () { App.keluar(); }, U.galat);
@@ -283,6 +285,52 @@
     },
     henti: function () { clearTimeout(this.t); }
   };
+
+  /* ===================== PWA: service worker, pasang aplikasi, pembaruan, offline ===================== */
+  var PWA = {
+    prompt: null,
+    ios: /iphone|ipad|ipod/i.test(navigator.userAgent) && !W.MSStream,
+    terpasang: function () { return W.matchMedia && W.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; },
+    bisaPasang: function () { return !this.terpasang() && (!!this.prompt || this.ios); },
+    segarkanTombol: function () { var b = document.getElementById('btn-pasang'); if (b) b.hidden = !this.bisaPasang(); },
+    pasang: function () {
+      var ada = document.querySelector('.menu-pop'); if (ada) ada.remove();
+      if (this.prompt) {
+        var p = this.prompt; this.prompt = null;
+        p.prompt(); p.userChoice.then(function (r) { if (r.outcome === 'accepted') U.toast('ADAYA dipasang di perangkat ini.'); PWA.segarkanTombol(); });
+        return;
+      }
+      if (this.ios) U.modal({ judul: 'Pasang ADAYA di iPhone / iPad', isi: '<ol style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> ' + U.ikon('upload', 'sm') + ' di bawah layar.</li><li>Pilih <b>Tambahkan ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ol>', tombol: [{ label: 'Mengerti', kelas: 'utama' }] });
+    },
+    mulai: function () {
+      W.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); PWA.prompt = e; PWA.segarkanTombol(); });
+      W.addEventListener('appinstalled', function () { PWA.prompt = null; PWA.segarkanTombol(); });
+      W.addEventListener('offline', function () { U.toast('Anda sedang offline. Data yang sudah dibuka tetap bisa dilihat; menyimpan perlu koneksi.', 'warn'); });
+      W.addEventListener('online', function () { U.toast('Koneksi kembali.', 'info'); });
+      this.segarkanTombol();
+      if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+      var mintaMuatUlang = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () { if (!mintaMuatUlang) return; mintaMuatUlang = false; location.reload(); });
+      W.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          var tawarkan = function (sw) {
+            var box = document.getElementById('toast'), el = document.createElement('div');
+            el.className = 'toast info'; el.innerHTML = U.ikon('refresh', 'sm') + '<span style="flex:1">Versi baru ADAYA tersedia.</span><button class="btn utama xs" type="button">Muat ulang</button>';
+            el.querySelector('button').onclick = function () { mintaMuatUlang = true; sw.postMessage('pasang-sekarang'); };
+            box.appendChild(el);
+          };
+          if (reg.waiting && navigator.serviceWorker.controller) tawarkan(reg.waiting);
+          reg.addEventListener('updatefound', function () {
+            var baru = reg.installing; if (!baru) return;
+            baru.addEventListener('statechange', function () { if (baru.state === 'installed' && navigator.serviceWorker.controller) tawarkan(baru); });
+          });
+          setInterval(function () { reg.update().catch(function () { }); }, 30 * 60000);
+        }).catch(function () { });
+      });
+    }
+  };
+  W.PWA = PWA;
+  PWA.mulai();
 
   var gisJanji = null;
   function muatGIS() {

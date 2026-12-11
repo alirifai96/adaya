@@ -1,11 +1,11 @@
-# Panduan Instalasi ADAYA v1.0.0
+# Panduan Instalasi ADAYA v1.1.0
 
 **ADAYA** (Aplikasi Dana & Anggaran Yayasan) terdiri dari dua bagian:
 
 | Bagian | Isi | Tempat |
 |---|---|---|
 | **Backend** | 13 berkas `.gs` + `appsscript.json` | Google Apps Script di akun Google pemilik yayasan |
-| **Frontend** | `index.html`, folder `css/` dan `js/` | GitHub Pages (gratis) |
+| **Frontend (PWA)** | `index.html`, `manifest.json`, `sw.js`, folder `css/`, `js/`, `icons/` | GitHub Pages (gratis); bisa dipasang di HP seperti aplikasi |
 
 Data tersimpan di Google Sheets dan berkas unggahan di Google Drive milik akun pemilik. Waktu pemasangan sekitar 45–60 menit.
 
@@ -33,7 +33,7 @@ Urutan yang disarankan (urutan lain tetap berjalan):
 | 5 | `Master.gs` | Pengguna, unit, tahun, pos anggaran, pengaturan |
 | 6 | `Berkas.gs` | Unggah dan buka berkas Drive |
 | 7 | `Setoran.gs` | Setoran dan verifikasi |
-| 8 | `Rab.gs` | RAB, pengesahan, PDF |
+| 8 | `Rapbs.gs` | RAPBS: pendapatan, belanja per kegiatan, pengesahan, perubahan, PDF |
 | 9 | `Pencairan.gs` | Pengajuan, persetujuan, dan eksekusi pencairan |
 | 10 | `Mutasi.gs` | Subsidi silang dan penyesuaian |
 | 11 | `Laporan.gs` | Saldo, beranda, pencarian, laporan |
@@ -50,7 +50,7 @@ Untuk setiap berkas `.gs`: klik **+** → **Skrip** → ketik nama tanpa `.gs` �
 
 Setup otomatis membuat:
 - folder Drive *ADAYA* beserta subfolder unggahan, ekspor, dan cadangan
-- spreadsheet database berisi 14 tab
+- spreadsheet database berisi 17 tab
 - data awal: unit SMP, MA, SMK, 8 pos anggaran, dan tahun anggaran berjalan
 - pemicu otomatis: email dan pemanasan cache tiap 5 menit, cadangan setiap Minggu pukul 01.00
 
@@ -76,7 +76,7 @@ Simpan sandi ini. Bila hilang, jalankan fungsi `resetAksesDarurat` untuk membuat
 ## B. Frontend (GitHub Pages)
 
 ### B1. Ekstrak ZIP
-Ekstrak `adaya-frontend-v1.0.0.zip`. Folder hasil ekstraksi langsung berisi `index.html`, `css/`, dan `js/`. **Folder inilah yang dikirim ke GitHub.** Jangan masuk lebih dalam, jangan naik satu tingkat.
+Ekstrak `adaya-frontend-v1.1.0.zip`. Folder hasil ekstraksi langsung berisi `index.html`, `manifest.json`, `sw.js`, serta folder `css/`, `js/`, dan `icons/`. **Folder inilah yang dikirim ke GitHub.** Jangan masuk lebih dalam, jangan naik satu tingkat.
 
 ### B2. Isi alamat server
 Buka `js/config.js` dengan Notepad, lalu ganti `GANTI_DENGAN_URL_EXEC_APPS_SCRIPT` dengan URL `/exec` dari A6:
@@ -98,7 +98,7 @@ Buka PowerShell **di folder hasil ekstraksi**. Caranya: klik bilah alamat File E
 ```bash
 git init
 git add .
-git commit -m "ADAYA v1.0.0"
+git commit -m "ADAYA v1.1.0"
 git branch -M main
 git remote add origin https://github.com/USERNAME/adaya.git
 git push -u origin main
@@ -137,20 +137,39 @@ Repository → **Settings** → **Pages** → **Deploy from a branch** → **mai
 |---|---|---|
 | Catat setoran dan unggah bukti | Bendahara Unit | Setoran → Tambah Setoran |
 | Verifikasi setoran (saldo bertambah) | Bendahara Yayasan | Setoran → Verifikasi |
-| Susun RAB → ekspor PDF → tanda tangan → unggah → ajukan | Bendahara Unit | RAB |
-| Setujui atau tolak RAB (email otomatis ke Ketua) | Ketua Yayasan | RAB / Beranda |
-| Ajukan pencairan dari RAB disahkan | Bendahara Unit | Pencairan → Ajukan |
+| Susun **RAPBS** tahunan: target pendapatan per sumber dana + belanja per kegiatan/pos → ekspor PDF → tanda tangan → unggah → ajukan | Bendahara Unit | RAPBS |
+| Sahkan atau tolak RAPBS (email otomatis ke Ketua) | Ketua Yayasan | RAPBS / Beranda |
+| Ajukan pencairan **per kegiatan** RAPBS yang disahkan (tombol **Ajukan** di baris kegiatan) | Bendahara Unit | RAPBS / Pencairan |
 | Setujui pencairan | Ketua Yayasan | Pencairan |
 | Transfer, unggah bukti, tandai selesai (email ke Bendahara Unit) | Bendahara Yayasan | Pencairan → detail |
 | Subsidi silang dan koreksi saldo | Bendahara Yayasan | Subsidi Silang / Penyesuaian |
+| Ubah anggaran di tengah tahun: **Buat RAPBS-Perubahan** → ubah → ajukan → disahkan | Bendahara Unit → Ketua | RAPBS |
+
+**Tentang RAPBS:**
+- Satu RAPBS per unit per tahun anggaran, berisi **A. Pendapatan** (target per sumber dana) dan **B. Belanja** (satu baris = satu kegiatan dengan pos anggarannya).
+- Setelah disahkan, RAPBS terkunci. Perubahan dibuat lewat **RAPBS-Perubahan** (versi baru). Versi lama berstatus *Diganti*, tetapi tetap tersimpan.
+- Pencairan dihitung per kegiatan: jumlah tidak boleh melebihi sisa pagu kegiatan itu. RAPBS-Perubahan tidak boleh menghapus kegiatan yang sudah dipakai pencairan, atau menurunkan anggarannya di bawah jumlah yang sudah dipakai.
+- Laporan → **Realisasi RAPBS** menampilkan serapan per pos dan per kegiatan. Laporan → **Pendapatan** membandingkan target dengan setoran terverifikasi.
 
 **Rumus saldo unit:** setoran terverifikasi + subsidi masuk + penyesuaian(+) − pencairan selesai − subsidi keluar − penyesuaian(−).
 
 ---
 
+## E. Pasang di HP dan laptop (PWA)
+
+ADAYA bisa dipasang seperti aplikasi: ikon di layar utama, terbuka layar penuh, dan halaman yang pernah dibuka tetap tampil saat sinyal hilang.
+
+- **Android (Chrome)**: buka alamat situs → menu **⋮** → **Instal aplikasi** atau **Tambahkan ke layar utama**. Bisa juga lewat tombol **Pasang Aplikasi** di bagian bawah menu kiri ADAYA.
+- **iPhone/iPad (Safari)**: buka alamat situs di **Safari** → tombol **Bagikan** → **Tambahkan ke Layar Utama** → **Tambah**.
+- **Laptop (Chrome/Edge)**: klik ikon pasang di ujung kanan kolom alamat, atau menu profil ADAYA → **Pasang aplikasi di perangkat ini**.
+
+Saat offline, data yang sudah dibuka tetap bisa dilihat. Menyimpan perlu koneksi internet.
+
+---
+
 ## Memperbarui aplikasi
 
-- **Frontend**: ubah berkas, lalu jalankan `git add .`, `git commit -m "pembaruan"`, dan `git push`. GitHub Pages memperbarui situs dalam 1–2 menit. Tekan **Ctrl+Shift+R** di browser.
+- **Frontend**: ubah berkas, lalu jalankan `git add .`, `git commit -m "pembaruan"`, dan `git push`. GitHub Pages memperbarui situs dalam 1–2 menit. Pengguna akan melihat pesan **Versi baru ADAYA tersedia → Muat ulang**. Bila Anda mengubah berkas di `css/` atau `js/`, naikkan juga angka `VERSI` di `sw.js` dan `?v=` di `index.html`.
 - **Backend**: tempel kode baru, lalu **Deploy → Kelola deployment → ✏️ → Versi: Versi baru → Deploy**. URL `/exec` tetap sama.
 - **Mengedit langsung di Google Sheets**: perubahan terlihat paling lambat 1 jam, atau langsung setelah **Pengaturan → Impor & Data → Bersihkan cache server**.
 
@@ -179,7 +198,9 @@ Repository → **Settings** → **Pages** → **Deploy from a branch** → **mai
 | Situs GitHub Pages 404 | `index.html` tidak berada di root repository. Push ulang dari folder hasil ekstraksi |
 | Email notifikasi tidak terkirim | Periksa **Pengaturan → Umum → Email notifikasi** dan **Pengaturan → Keamanan → Status Sistem**. Kuota email Google gratis ±100 per hari |
 | "…is not defined" saat Jalankan | Ada berkas yang belum ditempel atau belum disimpan |
-| Tampilan masih versi lama | Tekan **Ctrl+Shift+R** |
+| Tampilan masih versi lama | Klik **Muat ulang** pada pesan versi baru, atau tutup aplikasi lalu buka lagi. Di laptop, tekan **Ctrl+Shift+R** |
+| Tombol "Pasang Aplikasi" tidak muncul | Situs harus dibuka lewat **https** (GitHub Pages sudah https). Di iPhone, pasang lewat Safari → Bagikan → Tambahkan ke Layar Utama |
+| "RAPBS … untuk tahun ini sudah ada" | Satu unit hanya punya satu RAPBS per tahun. Buka RAPBS tersebut; bila sudah disahkan, gunakan **Buat RAPBS-Perubahan** |
 
 ## Batasan yang perlu diketahui
 

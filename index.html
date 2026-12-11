@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0F766E">
   <meta name="robots" content="noindex">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ADAYA">
   <title>ADAYA — Aplikasi Dana &amp; Anggaran Yayasan</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23005c55'/%3E%3Cpath d='M24 11L35 34H29L24 23.5L19 34H13Z' fill='%23fff'/%3E%3Cpath d='M20.5 29.5H27.5L29.3 34H18.7Z' fill='%236cf8bb'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+  <link rel="stylesheet" href="css/style.css?v=1.1.0">
 </head>
 <body>
   <div id="muat-bar" aria-hidden="true"></div>
@@ -36,7 +42,8 @@
       <nav class="nav" id="nav"></nav>
       <div class="side-bawah">
         <button class="keluar" type="button" data-aksi="keluar"><svg class="ikon"><use href="#i-logout"/></svg><span>Keluar</span></button>
-        <div class="versi" id="versi">ADAYA v1.0.0</div>
+        <button class="keluar" type="button" data-aksi="pasang" id="btn-pasang" hidden><svg class="ikon"><use href="#i-download"/></svg><span>Pasang Aplikasi</span></button>
+        <div class="versi" id="versi">ADAYA v1.1.0</div>
       </div>
     </aside>
     <div class="layar-gelap" id="layar-gelap" hidden></div>
@@ -57,13 +64,14 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=1.0.0"></script>
-  <script src="js/ikon.js?v=1.0.0"></script>
-  <script src="js/inti.js?v=1.0.0"></script>
-  <script src="js/ui.js?v=1.0.0"></script>
-  <script src="js/hal-keuangan.js?v=1.0.0"></script>
-  <script src="js/hal-mutasi.js?v=1.0.0"></script>
-  <script src="js/hal-admin.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/config.js?v=1.1.0"></script>
+  <script src="js/ikon.js?v=1.1.0"></script>
+  <script src="js/inti.js?v=1.1.0"></script>
+  <script src="js/ui.js?v=1.1.0"></script>
+  <script src="js/hal-keuangan.js?v=1.1.0"></script>
+  <script src="js/hal-rapbs.js?v=1.1.0"></script>
+  <script src="js/hal-mutasi.js?v=1.1.0"></script>
+  <script src="js/hal-admin.js?v=1.1.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

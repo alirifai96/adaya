@@ -192,7 +192,7 @@
     });
   }
 
-  var TABEL_IMPOR = ['Unit', 'TahunAnggaran', 'PosAnggaran', 'Pengguna', 'DataSiswa', 'Setoran', 'RAB', 'RABItem', 'Pencairan', 'SubsidiSilang', 'Penyesuaian'];
+  var TABEL_IMPOR = ['Unit', 'TahunAnggaran', 'PosAnggaran', 'Pengguna', 'DataSiswa', 'Setoran', 'RAPBS', 'RAPBSPendapatan', 'RAPBSBelanja', 'Pencairan', 'SubsidiSilang', 'Penyesuaian'];
   function tabData(ctx, el) {
     var f = ctx.hst; f.impor = f.impor || { sumber: '', tabel: TABEL_IMPOR.slice(), timpa: false };
     el.innerHTML = '<section class="kartu" style="display:grid;gap:16px"><div class="kartu-h" style="margin:0"><div><h3 class="t-md">Impor Data dari Spreadsheet</h3><span class="xs muted">Sumber hanya dibaca. Aman dijalankan ulang (data yang sama tidak digandakan).</span></div><button class="btn garis sm" type="button" id="templat">' + ik('download', 'sm') + ' Buat templat impor</button></div>' +

@@ -1,0 +1,23 @@
+{
+  "name": "ADAYA — Aplikasi Dana & Anggaran Yayasan",
+  "short_name": "ADAYA",
+  "description": "Keuangan terpusat yayasan: setoran, RAPBS, pencairan, subsidi silang, dan laporan per unit.",
+  "lang": "id",
+  "start_url": "./#/beranda",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "categories": ["finance", "education", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "RAPBS", "url": "./#/rapbs", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Pencairan", "url": "./#/pencairan", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Setoran", "url": "./#/setoran", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

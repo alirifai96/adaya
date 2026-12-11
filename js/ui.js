@@ -24,7 +24,7 @@
   var CHIP = {
     'Terverifikasi': 'ok', 'Disetujui': 'ok', 'Selesai': 'ok2', 'Aktif': 'ok', 'Tercatat': 'teal', 'Ya': 'ok',
     'Belum Verifikasi': 'warn', 'Menunggu': 'warn',
-    'Diajukan': 'info', 'Draft': 'slate', 'Ditutup': 'slate', 'Tidak': 'slate', 'Nonaktif': 'slate',
+    'Diajukan': 'info', 'Draft': 'slate', 'Diganti': 'slate', 'Belum ada': 'warn', 'Ditutup': 'slate', 'Tidak': 'slate', 'Nonaktif': 'slate',
     'Ditolak': 'bad'
   };
   U.chip = function (s) { return '<span class="chip ' + (CHIP[s] || 'slate') + '">' + U.esc(s || '-') + '</span>'; };
