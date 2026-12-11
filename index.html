@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F766E">
+  <meta name="robots" content="noindex">
+  <title>ADAYA — Aplikasi Dana &amp; Anggaran Yayasan</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23005c55'/%3E%3Cpath d='M24 11L35 34H29L24 23.5L19 34H13Z' fill='%23fff'/%3E%3Cpath d='M20.5 29.5H27.5L29.3 34H18.7Z' fill='%236cf8bb'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+  <div id="muat-bar" aria-hidden="true"></div>
+
+  <!-- Layar awal (sebelum kerangka siap) -->
+  <div id="layar-awal" class="layar-tengah">
+    <div class="kartu-masuk" style="max-width:320px">
+      <div class="logo-besar" data-logo></div>
+      <div class="sk" style="height:14px;width:60%"></div>
+    </div>
+  </div>
+
+  <!-- Layar masuk -->
+  <div id="layar-masuk" class="layar-tengah" hidden></div>
+
+  <!-- Kerangka aplikasi -->
+  <div id="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="brand">
+        <div class="brand-ikon" data-logo-kecil></div>
+        <div><b>ADAYA</b><small id="nama-yayasan">Aplikasi Dana &amp; Anggaran Yayasan</small></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-bawah">
+        <button class="keluar" type="button" data-aksi="keluar"><svg class="ikon"><use href="#i-logout"/></svg><span>Keluar</span></button>
+        <div class="versi" id="versi">ADAYA v1.0.0</div>
+      </div>
+    </aside>
+    <div class="layar-gelap" id="layar-gelap" hidden></div>
+    <div class="area-utama">
+      <header class="topbar">
+        <button class="btn-ikon" id="btn-menu" type="button" aria-label="Buka menu"><svg class="ikon"><use href="#i-menu"/></svg></button>
+        <h1 class="judul hl-md" id="judul">Beranda</h1>
+        <label class="pilih-tahun" title="Tahun anggaran yang ditampilkan"><span class="lbl-t">Tahun Anggaran</span><select id="pilih-tahun" aria-label="Tahun anggaran"></select></label>
+        <a class="btn-ikon" href="#/beranda" id="btn-lonceng" aria-label="Tugas menunggu"><svg class="ikon"><use href="#i-bell"/></svg></a>
+        <button class="profil" id="btn-profil" type="button" aria-haspopup="true">
+          <span class="avatar" id="avatar">–</span>
+          <span class="nama-p"><b id="nama-saya">–</b><small id="peran-saya">–</small></span>
+        </button>
+      </header>
+      <main id="isi" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=1.0.0"></script>
+  <script src="js/ikon.js?v=1.0.0"></script>
+  <script src="js/inti.js?v=1.0.0"></script>
+  <script src="js/ui.js?v=1.0.0"></script>
+  <script src="js/hal-keuangan.js?v=1.0.0"></script>
+  <script src="js/hal-mutasi.js?v=1.0.0"></script>
+  <script src="js/hal-admin.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
